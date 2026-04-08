@@ -156,6 +156,48 @@
             .nav-links { display: none; }
             .featured { scale: 1; }
         }
+
+        /* --- RESPONSIVE ENHANCEMENTS --- */
+        @media (max-width: 1024px) {
+            nav { padding: 1rem 4%; }
+            section { padding: 80px 4%; }
+            .hero h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .logo { font-size: 1.2rem; }
+            
+            /* Sembunyikan link navigasi kecuali tombol login */
+            .nav-links a:not(.btn-login-nav) { display: none; }
+            .nav-links { gap: 1rem; }
+
+            .hero { height: auto; padding: 120px 20px 80px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .hero div[style*="flex"] { flex-direction: column; width: 100%; }
+            .hero .btn { width: 100%; }
+
+            .section-title h2 { font-size: 2rem; }
+            
+            /* Memastikan kartu harga tidak terlalu lebar/sempit */
+            .pricing-grid { 
+                grid-template-columns: 1fr; 
+                max-width: 400px; 
+                margin: 0 auto; 
+            }
+            
+            .featured { scale: 1; margin: 20px 0; }
+            
+            section { padding: 60px 5%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .card { padding: 1.5rem; }
+            .card-price { padding: 30px 20px; }
+            .amount { font-size: 1.8rem; }
+        }
     </style>
 </head>
 <body>

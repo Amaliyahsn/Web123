@@ -44,12 +44,20 @@ class AdminCourseLinkController extends Controller
     {
         $link = CourseLink::findOrFail($id);
 
+        // nonaktifkan semua batch di course ini
         CourseLink::where('course_id', $link->course_id)
             ->update(['is_active' => 0]);
 
+        // aktifkan batch yang dipilih
         $link->update([
             'is_active' => 1
         ]);
+
+        // 🔥 TAMBAHAN PENTING (INI YANG SEBELUMNYA GAK ADA)
+        Course::where('id', $link->course_id)
+            ->update([
+                'current_batch_id' => $link->id
+            ]);
 
         return back()->with('success', 'Batch berhasil diaktifkan.');
     }
